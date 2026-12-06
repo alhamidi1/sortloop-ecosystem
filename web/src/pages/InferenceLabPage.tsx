@@ -447,7 +447,7 @@ export function InferenceLabPage({
                   <input
                     id="lab-weight"
                     type="number"
-                    step="0.01"
+                    step="any"
                     min="0.01"
                     max="10000"
                     value={weightKg}

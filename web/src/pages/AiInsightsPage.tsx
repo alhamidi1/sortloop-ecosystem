@@ -255,7 +255,7 @@ export function AiInsightsPage({ logs, stations }: AiInsightsPageProps) {
                 <input
                   id="adv-conf"
                   type="number"
-                  step="0.01"
+                  step="any"
                   min="0.01"
                   max="1"
                   value={confidence}
@@ -273,7 +273,7 @@ export function AiInsightsPage({ logs, stations }: AiInsightsPageProps) {
                 <input
                   id="adv-weight"
                   type="number"
-                  step="0.1"
+                  step="any"
                   min="0.01"
                   value={weightKg}
                   onChange={(e) => setWeightKg(e.target.value)}
