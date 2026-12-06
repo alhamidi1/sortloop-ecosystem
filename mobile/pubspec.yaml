@@ -1,0 +1,28 @@
+name: sortloop_mobile
+description: "SortLoop Ecosystem v2.0 — Android Field Collector App with On-Device ONNX CNN, Supabase Sync, and AI Recycling Advisor."
+publish_to: 'none'
+version: 2.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.9
+  http: ^1.6.0
+  image: ^4.3.0
+  path_provider: ^2.1.6
+  url_launcher: ^6.3.2
+  uuid: ^4.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/samples/
+    - assets/model/

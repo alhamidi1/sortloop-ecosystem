@@ -1,0 +1,31 @@
+# Environment & secrets
+.env
+.env.*
+supabase/.env*
+supabase/.temp/
+!.env.example
+
+# Python / ML datasets & large weights
+ml/data/
+ml/weights/
+*.zip
+*.pt
+*.pth
+__pycache__/
+*.pyc
+.venv/
+
+# Node / Web
+node_modules/
+web/dist/
+
+# Flutter / Mobile
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+*.apk
+web/public/ort/
+
+# OS
+.DS_Store

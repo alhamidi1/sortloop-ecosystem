@@ -1,0 +1,38 @@
+[
+  {
+    "class": "cardboard",
+    "class_index": 0,
+    "file": "samples/cardboard.jpg",
+    "source_dataset_path": "cardboard/cardboard37.jpg"
+  },
+  {
+    "class": "glass",
+    "class_index": 1,
+    "file": "samples/glass.jpg",
+    "source_dataset_path": "glass/glass183.jpg"
+  },
+  {
+    "class": "metal",
+    "class_index": 2,
+    "file": "samples/metal.jpg",
+    "source_dataset_path": "metal/metal224.jpg"
+  },
+  {
+    "class": "paper",
+    "class_index": 3,
+    "file": "samples/paper.jpg",
+    "source_dataset_path": "paper/paper225.jpg"
+  },
+  {
+    "class": "plastic",
+    "class_index": 4,
+    "file": "samples/plastic.jpg",
+    "source_dataset_path": "plastic/plastic294.jpg"
+  },
+  {
+    "class": "trash",
+    "class_index": 5,
+    "file": "samples/trash.jpg",
+    "source_dataset_path": "trash/trash130.jpg"
+  }
+]

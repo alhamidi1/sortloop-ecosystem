@@ -1,0 +1,56 @@
+{
+  "onnx_path": "ml/export/sortloop.onnx",
+  "onnx_size_mb": 16.049,
+  "opset_version": 17,
+  "samples_checked": 19,
+  "max_abs_diff": 1.609325408935547e-05,
+  "mean_abs_diff": 2.919353176510317e-06,
+  "top1_agreement_count": 19,
+  "top1_agreement_pct": 100.0,
+  "threshold": 0.0001,
+  "passed": true,
+  "sample_checks": [
+    {
+      "sample": "cardboard/cardboard37.jpg",
+      "true_class": "cardboard",
+      "pytorch_pred": "cardboard",
+      "onnx_pred": "cardboard",
+      "max_abs_diff": 4.5299530029296875e-06
+    },
+    {
+      "sample": "glass/glass183.jpg",
+      "true_class": "glass",
+      "pytorch_pred": "glass",
+      "onnx_pred": "glass",
+      "max_abs_diff": 1.609325408935547e-05
+    },
+    {
+      "sample": "metal/metal224.jpg",
+      "true_class": "metal",
+      "pytorch_pred": "metal",
+      "onnx_pred": "metal",
+      "max_abs_diff": 5.424022674560547e-06
+    },
+    {
+      "sample": "paper/paper225.jpg",
+      "true_class": "paper",
+      "pytorch_pred": "paper",
+      "onnx_pred": "paper",
+      "max_abs_diff": 1.4066696166992188e-05
+    },
+    {
+      "sample": "plastic/plastic294.jpg",
+      "true_class": "plastic",
+      "pytorch_pred": "plastic",
+      "onnx_pred": "plastic",
+      "max_abs_diff": 5.111098289489746e-06
+    },
+    {
+      "sample": "trash/trash130.jpg",
+      "true_class": "trash",
+      "pytorch_pred": "trash",
+      "onnx_pred": "trash",
+      "max_abs_diff": 9.059906005859375e-06
+    }
+  ]
+}

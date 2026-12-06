@@ -1,0 +1,36 @@
+{
+  "model_id": "mobilenet_v3_large_finetuned",
+  "display_name": "MobileNetV3-Large (Fine-Tuned)",
+  "onnx_file": "sortloop.onnx",
+  "onnx_size_mb": 16.049,
+  "opset_version": 17,
+  "input_name": "image",
+  "output_name": "logits",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "image_size": 224,
+  "color_space": "RGB",
+  "channel_order": "NCHW",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "info": {
+    "_postman_id": "a7f8c210-6b4d-4d8a-9b30-202612070001",
+    "name": "SortLoop Ecosystem v2.0 API",
+    "description": "API verification suite for SortLoop Ecosystem v2.0: Supabase Auth, PostgREST (stations & intake_logs), Storage (waste-images), and xKiro-backed Edge Functions (ai-advisor & shift-summary).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "supabase_url", "value": "https://karpnwyajjlmkegtotdk.supabase.co" },
+    { "key": "supabase_anon_key", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImthcnBud3lhampsbWtlZ3RvdGRrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NzY5NzQsImV4cCI6MjExMjE1Mjk3NH0.0ReJZ7xki2lDURhMZzs1EeXZho0R3cj3y1i6zm_q8dc" },
+    { "key": "demo_email", "value": "reviewer@sortloop.app" },
+    { "key": "demo_password", "value": "SortLoop@2026!" },
+    { "key": "access_token", "value": "" },
+    { "key": "station_id", "value": "" },
+    { "key": "intake_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Sign In Demo Reviewer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test('Returns access_token', function () { pm.expect(json.access_token).to.be.a('string'); });",
+              "if (json.access_token) { pm.collectionVariables.set('access_token', json.access_token); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{supabase_anon_key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{demo_email}}\",\n  \"password\": \"{{demo_password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/auth/v1/token?grant_type=password",
+          "host": ["{{supabase_url}}"],
+          "path": ["auth", "v1", "token"],
+          "query": [{ "key": "grant_type", "value": "password" }]
+        }
+      }
+    },
+    {
+      "name": "2. REST - List MRF Stations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });",
+              "const rows = pm.response.json();",
+              "pm.test('Returns seeded stations', function () { pm.expect(rows).to.be.an('array').that.is.not.empty; });",
+              "if (rows.length > 0) { pm.collectionVariables.set('station_id', rows[0].id); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{supabase_anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "{{supabase_url}}/rest/v1/stations?select=*",
+          "host": ["{{supabase_url}}"],
+          "path": ["rest", "v1", "stations"],
+          "query": [{ "key": "select", "value": "*" }]
+        }
+      }
+    },
+    {
+      "name": "3. REST - List Intake Logs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Returns array of intake logs', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{supabase_anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "{{supabase_url}}/rest/v1/intake_logs?select=*,stations(name,district)&order=created_at.desc&limit=20",
+          "host": ["{{supabase_url}}"],
+          "path": ["rest", "v1", "intake_logs"],
+          "query": [
+            { "key": "select", "value": "*,stations(name,district)" },
+            { "key": "order", "value": "created_at.desc" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. REST - Insert Collector Intake Log",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 201 Created', function () { pm.response.to.have.status(201); });",
+              "const rows = pm.response.json();",
+              "if (Array.isArray(rows) && rows.length > 0) { pm.collectionVariables.set('intake_id', rows[0].id); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{supabase_anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Prefer", "value": "return=representation" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"predicted_class\": \"plastic\",\n  \"confidence\": 0.91,\n  \"model_used\": \"mobilenetv3_large_onnx\",\n  \"weight_kg\": 1.45,\n  \"station_id\": \"{{station_id}}\",\n  \"status\": \"pending\",\n  \"ai_advice_summary\": \"Rinse PET bottle and remove cap before baling.\"\n}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/rest/v1/intake_logs",
+          "host": ["{{supabase_url}}"],
+          "path": ["rest", "v1", "intake_logs"]
+        }
+      }
+    },
+    {
+      "name": "5. REST - Operator Verify & Override Intake",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "apikey", "value": "{{supabase_anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Prefer", "value": "return=representation" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"verified\",\n  \"operator_override_class\": \"plastic\"\n}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/rest/v1/intake_logs?id=eq.{{intake_id}}",
+          "host": ["{{supabase_url}}"],
+          "path": ["rest", "v1", "intake_logs"],
+          "query": [{ "key": "id", "value": "eq.{{intake_id}}" }]
+        }
+      }
+    },
+    {
+      "name": "6. Edge Function - AI Recycling Advisor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON', function () { pm.response.to.be.json; });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{supabase_anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"material_class\": \"plastic\",\n  \"confidence\": 0.91,\n  \"weight_kg\": 2.4,\n  \"station_name\": \"UGM Bulaksumur MRF\",\n  \"notes\": \"Clear PET bottles with labels intact\"\n}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/functions/v1/ai-advisor",
+          "host": ["{{supabase_url}}"],
+          "path": ["functions", "v1", "ai-advisor"]
+        }
+      }
+    },
+    {
+      "name": "7. Edge Function - MRF Shift Summary",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response is JSON', function () { pm.response.to.be.json; });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{supabase_anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{access_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"station_name\": \"UII Kampus Terpadu MRF\",\n  \"time_window\": \"Current Shift\",\n  \"logs\": [\n    { \"predicted_class\": \"plastic\", \"operator_override_class\": null, \"confidence\": 0.91, \"weight_kg\": 2.4, \"status\": \"verified\" },\n    { \"predicted_class\": \"cardboard\", \"operator_override_class\": null, \"confidence\": 0.96, \"weight_kg\": 4.1, \"status\": \"verified\" }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{supabase_url}}/functions/v1/shift-summary",
+          "host": ["{{supabase_url}}"],
+          "path": ["functions", "v1", "shift-summary"]
+        }
+      }
+    }
+  ]
+}

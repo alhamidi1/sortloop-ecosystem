@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    background-color: #F3F6F3;
+    color: #20372F;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Trebuchet MS', sans-serif;
+  }
+}
+
+.tray-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: #174F46;
+  pointer-events: none;
+}
