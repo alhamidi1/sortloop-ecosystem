@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting to SortLoop Ecosystem…</title>
+    <script>
+      (function () {
+        var base = '/sortloop-ecosystem/';
+        var path = window.location.pathname;
+        var route = path.startsWith(base) ? path.slice(base.length) : '';
+        window.location.replace(base + '#/' + route + window.location.search);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
